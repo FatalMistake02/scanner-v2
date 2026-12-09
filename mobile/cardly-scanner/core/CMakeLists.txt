@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.18)
+project(cardly_scanner LANGUAGES CXX)
+add_library(cardly_scanner SHARED cardly.cpp)
+target_compile_features(cardly_scanner PRIVATE cxx_std_17)
+target_compile_definitions(cardly_scanner PRIVATE CARDLY_EXPORT)
+set_target_properties(cardly_scanner PROPERTIES CXX_EXTENSIONS OFF)

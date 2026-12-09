@@ -1,0 +1,12 @@
+{
+  "name": "@cardly/scanner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cardly's on-device card recognizer for Expo development builds",
+  "license": "MIT",
+  "main": "index.ts",
+  "types": "index.ts",
+  "peerDependencies": {
+    "expo": "*"
+  }
+}

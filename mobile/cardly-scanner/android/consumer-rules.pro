@@ -1,0 +1,1 @@
+-keep class net.cardlyapp.scanner.CardlyScannerNative { native <methods>; }

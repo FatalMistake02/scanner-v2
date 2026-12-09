@@ -1,0 +1,29 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'net.cardlyapp'
+version = '0.1.0'
+
+android {
+  namespace 'net.cardlyapp.scanner'
+  ndkVersion rootProject.ext.ndkVersion
+
+  defaultConfig {
+    versionCode 1
+    versionName project.version.toString()
+    consumerProguardFiles 'consumer-rules.pro'
+    externalNativeBuild {
+      cmake {
+        arguments '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+      }
+    }
+  }
+
+  externalNativeBuild {
+    cmake {
+      path 'CMakeLists.txt'
+    }
+  }
+}

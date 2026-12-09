@@ -1,0 +1,28 @@
+name: Source checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop-and-hosting:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m compileall -q tools
+      - run: python -m tools.index --help
+      - run: python -m tools.catalog --help
+      - run: cmake -S mobile/cardly-scanner/core -B .build/core -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build .build/core --config Release
+      - run: node hosting/scripts/build.mjs
+      - run: node hosting/scripts/validate-artifact.mjs
